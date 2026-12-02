@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Service health · morning check</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="top">
+    <div>
+      <h1>Service health</h1>
+      <p class="sub" id="period">Loading…</p>
+    </div>
+    <form class="filters" id="filters" autocomplete="off">
+      <label>Service
+        <select id="service"><option value="">All services</option></select>
+      </label>
+      <label>From <input type="date" id="from" /></label>
+      <label>To <input type="date" id="to" /></label>
+      <label>Search
+        <input type="search" id="search" placeholder="service or region" />
+      </label>
+      <button type="button" id="reset" class="ghost">Reset</button>
+      <button type="button" id="copy" class="ghost" title="Copy a short text summary to paste into chat">Copy summary</button>
+    </form>
+  </header>
+
+  <main>
+    <p class="error" id="error" hidden></p>
+
+    <section aria-labelledby="attention-h">
+      <h2 id="attention-h">Needs attention</h2>
+      <div id="alerts" class="alerts"></div>
+    </section>
+
+    <section class="kpis" id="kpis" aria-label="Key numbers"></section>
+
+    <section aria-labelledby="services-h">
+      <div class="section-head">
+        <h2 id="services-h">Services</h2>
+        <span class="hint">Click a row to focus on one service. Trend compares the last 7 days with the days before.</span>
+      </div>
+      <div class="table-wrap">
+        <table id="services">
+          <thead>
+            <tr>
+              <th>Service</th><th>Status</th><th class="num">Requests</th>
+              <th class="num">Error rate</th><th class="num">p95 (median → latest)</th>
+              <th class="num">Cost</th><th class="num">Cost / 1k req</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <p class="empty" id="no-match" hidden>No services match your search.</p>
+    </section>
+
+    <section aria-labelledby="trend-h">
+      <h2 id="trend-h">Daily trend</h2>
+      <div class="charts">
+        <figure><figcaption>Error rate</figcaption><div id="chart-errors" class="chart"></div></figure>
+        <figure><figcaption id="second-caption">Cost per day</figcaption><div id="chart-second" class="chart"></div></figure>
+      </div>
+    </section>
+
+    <section aria-labelledby="dq-h">
+      <details id="dq">
+        <summary><h2 id="dq-h">Data notes</h2> <span id="dq-count" class="hint"></span></summary>
+        <p class="hint">The raw export had a few rough edges. This is what was changed before any number on this page was calculated. The raw file itself is untouched.</p>
+        <ul id="dq-list"></ul>
+      </details>
+    </section>
+  </main>
+
+  <script src="/app.js" type="module"></script>
+</body>
+</html>

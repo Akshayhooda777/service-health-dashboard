@@ -1,0 +1,14 @@
+{
+  "name": "ops-dashboard",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Morning dashboard for service usage: what needs attention, error rate, latency and cost per service.",
+  "type": "module",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "start": "node src/server.js",
+    "test": "node --test"
+  }
+}
